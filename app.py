@@ -1,10 +1,8 @@
-from pathlib import Path
-
+import numpy as np
 import streamlit as st
 from PIL import Image
 
-from src.predict import MODEL_PATH, predict_image
-
+from src.predict import MODEL_PATH, predict_array
 
 st.set_page_config(page_title="BrainScan AI", page_icon="🧠")
 st.title("BrainScan AI")
@@ -23,10 +21,7 @@ if uploaded_file is not None:
     if not MODEL_PATH.exists():
         st.error("Le modèle n'existe pas encore. Lancez d'abord : python -m src.step2.train_model")
     elif st.button("Analyser l'image"):
-        temporary_path = Path("uploaded_image.png")
-        image.save(temporary_path)
-        predicted_class, confidence = predict_image(temporary_path)
-        temporary_path.unlink(missing_ok=True)
+        predicted_class, confidence = predict_array(np.array(image.convert("RGB")))
 
         st.success(f"Classe prédite : {predicted_class}")
         st.metric("Confiance du modèle", f"{confidence:.2%}")
