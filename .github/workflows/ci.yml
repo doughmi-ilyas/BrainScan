@@ -12,5 +12,14 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pytest ruff numpy opencv-python-headless
-      - run: ruff check src/metrics.py src/predict.py app.py tests
+      - run: ruff check src/metrics.py src/predict.py src/gradcam.py app.py tests
       - run: python -m pytest -q tests
+  gradcam-tf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest numpy opencv-python-headless tensorflow-cpu
+      - run: python -m pytest -q tests/test_gradcam.py
