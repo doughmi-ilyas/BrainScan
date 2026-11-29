@@ -3,7 +3,6 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-
 IMAGE_SIZE = (224, 224)
 CLASS_NAMES = ["glioma", "meningioma", "notumor", "pituitary"]
 MODEL_PATH = Path("models/brain_scan.keras")

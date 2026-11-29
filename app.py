@@ -4,7 +4,6 @@ from PIL import Image
 
 from src.predict import MODEL_PATH, predict_array
 
-
 st.set_page_config(page_title="BrainScan AI", page_icon="🧠")
 st.title("BrainScan AI")
 st.write("Classification simple d'une image IRM cérébrale par CNN.")
