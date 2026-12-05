@@ -26,6 +26,12 @@ def test_overlay_zero_heatmap_only_dims_image():
     assert (out == image).all()
 
 
+def test_overlay_empty_heatmap_keeps_the_scan_unchanged():
+    image = np.full((20, 20, 3), 200, dtype=np.uint8)
+    out = overlay_heatmap(image, np.zeros((4, 4)))  # default alpha
+    assert (out == image).all()
+
+
 def test_gradcam_on_tiny_model():
     tf = pytest.importorskip("tensorflow")
     from src.gradcam import gradcam_heatmap, last_conv_layer_name
