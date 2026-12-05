@@ -20,7 +20,9 @@ def overlay_heatmap(image_rgb, heatmap, alpha=0.4):
     resized = cv2.resize(normalize_heatmap(heatmap), (width, height))
     colored = cv2.applyColorMap((resized * 255).astype(np.uint8), cv2.COLORMAP_JET)
     colored = cv2.cvtColor(colored, cv2.COLOR_BGR2RGB)
-    blended = (1 - alpha) * image.astype(np.float32) + alpha * colored.astype(np.float32)
+    # Pixels with no positive attribution stay transparent: an empty map must not tint the scan blue.
+    weight = alpha * (resized > 0).astype(np.float32)[..., None]
+    blended = (1 - weight) * image.astype(np.float32) + weight * colored.astype(np.float32)
     return blended.clip(0, 255).astype(np.uint8)
 
 
